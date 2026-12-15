@@ -1,5 +1,6 @@
 package com.microservice_1.microservice_1project.service;
 
+import com.microservice_1.microservice_1project.Entity.product;
 import com.microservice_1.microservice_1project.dto.productDto;
 import com.microservice_1.microservice_1project.repository.productrepo;
 import lombok.RequiredArgsConstructor;
@@ -15,8 +16,8 @@ import java.util.List;
 @Slf4j
 @RequiredArgsConstructor
 public class productService {
-    private ModelMapper modelMapper;
-    private productrepo productrepo;
+    private final ModelMapper modelMapper;
+    private final productrepo productrepo;
 
     public List<productDto> getallinventory() {
         log.info("Fetching all products from the inventory");
@@ -31,5 +32,27 @@ public class productService {
         return productrepo.findById(product_id)
                 .map(product -> ResponseEntity.ok(modelMapper.map(product, productDto.class)))
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    public productDto addProduct(productDto dto) {
+        log.info("Saving product: {}", dto.getTitle());
+        product entity = modelMapper.map(dto, product.class);
+        entity.setId(null);
+        product saved = productrepo.save(entity);
+        return modelMapper.map(saved, productDto.class);
+    }
+
+    public List<productDto> addProducts(List<productDto> dtos) {
+        log.info("Saving {} products", dtos.size());
+        List<product> entities = dtos.stream()
+                .map(dto -> {
+                    product entity = modelMapper.map(dto, product.class);
+                    entity.setId(null);
+                    return entity;
+                })
+                .toList();
+        return productrepo.saveAll(entities).stream()
+                .map(saved -> modelMapper.map(saved, productDto.class))
+                .toList();
     }
 }
