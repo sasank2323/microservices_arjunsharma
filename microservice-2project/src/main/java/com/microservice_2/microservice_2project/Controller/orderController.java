@@ -31,7 +31,7 @@ public class orderController {
         }
         ServiceInstance service = instances.get(0);
         String response = restClient.get()
-                .uri(service.getUri() + "/productService")
+                .uri(service.getUri() + "/microservice-1project/productService")
                 .retrieve()
                 .body(String.class);
 

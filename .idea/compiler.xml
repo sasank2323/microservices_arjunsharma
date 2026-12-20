@@ -7,6 +7,7 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="service-eurekha" />
+        <module name="Gateway" />
       </profile>
       <profile name="Annotation profile for microservice-2project" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
@@ -22,6 +23,7 @@
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="Gateway" options="-parameters" />
       <module name="microservice-1project" options="-parameters" />
       <module name="microservice-2project" options="-parameters" />
       <module name="service-eurekha" options="-parameters" />

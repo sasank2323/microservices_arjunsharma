@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: Gateway
+
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: microservice-1project
+              uri: lb://microservice-1project
+              predicates:
+                - Path=/microservice-1project/**
+            - id: microservice-2project
+              uri: lb://microservice-2project
+              predicates:
+                - Path=/microservice-2project/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
