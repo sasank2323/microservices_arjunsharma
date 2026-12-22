@@ -1,10 +1,10 @@
 package com.microservice_2.microservice_2project.Controller;
 
+import com.microservice_2.microservice_2project.Clients.OrdersClient;
 import com.microservice_2.microservice_2project.Dto.orderrequestDto;
 import com.microservice_2.microservice_2project.Service.orderservice;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cloud.client.ServiceInstance;
-
 import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,6 +22,7 @@ public class orderController {
     private final orderservice orderService;
     private final DiscoveryClient discoveryClient;
     private final RestClient restClient;
+    private final OrdersClient ordersClient;
 
     @GetMapping("/services")
     public ResponseEntity<String> getRegisteredServices() {
@@ -36,6 +37,11 @@ public class orderController {
                 .body(String.class);
 
         return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/services/feign")
+    public ResponseEntity<String> getProductsWithFeign() {
+        return ResponseEntity.ok(ordersClient.getAllProducts());
     }
 
     @GetMapping
