@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: 8081
 
 spring:
   application:
@@ -8,12 +8,14 @@ spring:
   cloud:
     gateway:
       server:
-        webmvc:
+        webflux:
           routes:
             - id: microservice-1project
               uri: lb://microservice-1project
               predicates:
                 - Path=/microservice-1project/**
+              filters:
+                - LoggingOrderFilter
             - id: microservice-2project
               uri: lb://microservice-2project
               predicates:
